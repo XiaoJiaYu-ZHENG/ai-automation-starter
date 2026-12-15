@@ -35,6 +35,20 @@ class RouteLeadTests(unittest.TestCase):
         self.assertEqual(result.reasons, ())
         self.assertFalse(result.human_review)
 
+    def test_next_week_requirement_is_urgent(self) -> None:
+        lead = Lead(
+            company="测试公司",
+            industry="教育",
+            budget_cny=30_000,
+            requirement="希望下周上线。",
+        )
+
+        result = route_lead(lead)
+
+        self.assertEqual(result.priority, "high")
+        self.assertEqual(result.reasons, ("urgent_requirement",))
+        self.assertFalse(result.human_review)
+
     def test_missing_industry_or_zero_budget_requires_human_review(self) -> None:
         lead = Lead(
             company="信息待补充公司",
