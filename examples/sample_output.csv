@@ -1,0 +1,5 @@
+﻿company,industry,budget_cny,requirement,priority,human_review,reasons
+星河智能,智能硬件,150000,希望本周完成方案评估，请尽快联系,high,false,high_value_budget;urgent_requirement
+明德教育,教育,30000,希望了解课程助手的标准报价,normal,false,
+远山零售,,0,有自动化需求，但行业和预算尚未确定,normal,true,
+清泉医疗,医疗,80000,需要把患者咨询整理成不包含敏感信息的内部任务,normal,false,
