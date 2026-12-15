@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from typing import Literal
 
 HIGH_VALUE_BUDGET_CNY = 100_000
-URGENT_KEYWORDS = ("紧急", "本周", "尽快", "立即")
+URGENT_KEYWORDS = ("紧急", "本周", "尽快", "立即", "下周")
 
 
 @dataclass(frozen=True)
