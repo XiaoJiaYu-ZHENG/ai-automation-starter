@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ai-automation-starter"
-version = "0.2.0"
-description = "Route customer leads from CSV with an explainable, tested rule baseline."
+version = "0.3.0"
+description = "LeadFlow AI: turn raw customer inquiries into explainable, reviewable sales actions."
 requires-python = ">=3.11"
 dependencies = []
 
@@ -20,3 +20,6 @@ testpaths = ["tests"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+ai_automation = ["static/*"]
