@@ -49,6 +49,49 @@ class RouteLeadTests(unittest.TestCase):
         self.assertEqual(result.reasons, ("urgent_requirement",))
         self.assertFalse(result.human_review)
 
+
+    def test_next_week_alone_or_unrelated_meeting_is_not_urgent(self) -> None:
+        requirements = (
+            "下周再考虑采购。",
+            "下周开会汇报后再决定是否采购。",
+            "下周有空再沟通。",
+        )
+        for requirement in requirements:
+            with self.subTest(requirement=requirement):
+                result = route_lead(
+                    Lead("测试公司", "教育", 30_000, requirement)
+                )
+                self.assertEqual(result.priority, "normal")
+                self.assertEqual(result.reasons, ())
+
+    def test_negated_urgency_and_deadline_are_not_urgent(self) -> None:
+        requirements = (
+            "暂时不着急上线。",
+            "不需要尽快联系。",
+            "本周内不需要提供方案。",
+        )
+        for requirement in requirements:
+            with self.subTest(requirement=requirement):
+                result = route_lead(
+                    Lead("测试公司", "教育", 30_000, requirement)
+                )
+                self.assertEqual(result.priority, "normal")
+                self.assertEqual(result.reasons, ())
+
+    def test_explicit_deadline_and_later_positive_clause_are_urgent(self) -> None:
+        requirements = (
+            "希望在下周前拿到报价。",
+            "要求本周内给出方案。",
+            "暂时不着急，但希望本周前完成演示。",
+        )
+        for requirement in requirements:
+            with self.subTest(requirement=requirement):
+                result = route_lead(
+                    Lead("测试公司", "教育", 30_000, requirement)
+                )
+                self.assertEqual(result.priority, "high")
+                self.assertEqual(result.reasons, ("urgent_requirement",))
+
     def test_missing_industry_or_zero_budget_requires_human_review(self) -> None:
         lead = Lead(
             company="信息待补充公司",

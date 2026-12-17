@@ -93,6 +93,47 @@ class BuildAssessmentTests(unittest.TestCase):
         self.assertTrue(assessment.human_review)
         self.assertIn("industry", assessment.missing_info)
 
+
+    def test_urgency_uses_original_inquiry_not_model_generated_requirement(self) -> None:
+        assessment = build_assessment(
+            model_payload(
+                budget_cny=30_000,
+                requirement="客户要求立即安排顾问联系。",
+            ),
+            "我们预算3万元，暂时不着急采购，先了解标准版功能。",
+        )
+
+        self.assertEqual(assessment.priority, "normal")
+        self.assertEqual(assessment.reasons, ())
+
+    def test_explicit_deadline_in_original_inquiry_triggers_urgency(self) -> None:
+        assessment = build_assessment(
+            model_payload(
+                budget_cny=30_000,
+                requirement="客户想了解标准报价。",
+            ),
+            "我们希望在下周前拿到报价和实施计划。",
+        )
+
+        self.assertEqual(assessment.priority, "high")
+        self.assertEqual(assessment.reasons, ("urgent_requirement",))
+
+    def test_model_supplied_routing_fields_are_ignored(self) -> None:
+        assessment = build_assessment(
+            model_payload(
+                budget_cny=30_000,
+                requirement="普通产品咨询。",
+                priority="high",
+                human_review=False,
+                reasons=["urgent_requirement"],
+            ),
+            "我们预算3万元，先了解标准版报价。",
+        )
+
+        self.assertEqual(assessment.priority, "normal")
+        self.assertFalse(assessment.human_review)
+        self.assertEqual(assessment.reasons, ())
+
     def test_rejects_non_integer_budget(self) -> None:
         with self.assertRaisesRegex(AIResponseError, "budget_cny"):
             build_assessment(model_payload(budget_cny="150000"), "测试咨询")

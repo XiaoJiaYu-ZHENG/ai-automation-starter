@@ -6,7 +6,7 @@ import json
 from dataclasses import asdict, dataclass
 from typing import Any, Literal
 
-from .lead_router import HIGH_VALUE_BUDGET_CNY, URGENT_KEYWORDS
+from .lead_router import HIGH_VALUE_BUDGET_CNY, has_urgent_intent
 
 Priority = Literal["high", "normal"]
 
@@ -92,8 +92,9 @@ def build_assessment(data: dict[str, Any], inquiry: str) -> LeadAssessment:
     if budget_cny is not None and budget_cny >= HIGH_VALUE_BUDGET_CNY:
         reasons.append("high_value_budget")
 
-    searchable_text = f"{inquiry}\n{requirement}"
-    if any(keyword in searchable_text for keyword in URGENT_KEYWORDS):
+    # Routing is grounded only in the customer's original text. Model-generated
+    # requirement summaries must not be able to promote or demote a lead.
+    if has_urgent_intent(inquiry):
         reasons.append("urgent_requirement")
 
     priority: Priority = "high" if reasons else "normal"
