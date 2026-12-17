@@ -15,7 +15,7 @@ I01,missing_industry,"海岳实业准备采购一套客户线索整理工具，�
 I02,missing_industry,"启明未来计划升级智能问答系统，预算18万元，需要在本周内确定供应商。",启明未来,,180000,high,true,high_value_budget;urgent_requirement,industry,"缺行业但预算和紧急关键词同时命中"
 I03,missing_industry,"蓝海运营需要一套客服工单助手，预算6万元，但负责人要求尽快完成选型。",蓝海运营,,60000,high,true,urgent_requirement,industry,"公司名不构成明确行业陈述"
 I04,missing_industry,"青柠工作室想先了解 AI 能做什么，预算5万元，目前需求还不具体。",青柠工作室,,50000,normal,true,,industry,"只有行业缺失"
-B01,missing_budget,"明德教育是一家教育机构，希望采购课程助手，计划年底前完成部署，但目前预算还没有确定。",明德教育,教育,,normal,true,,budget_cny,"原文明确表示预算未确定"
+B01,missing_budget,"明德教育是一家教育机构，希望采购课程助手，计划年底前完成部署，但目前预算还没有确定。",明德教育,教育,,high,true,urgent_requirement,budget_cny,"年底前完成部署是明确行动期限；预算仍未确定，需要人工审核"
 B02,missing_budget,"云杉医疗是一家医疗服务机构，需要处理患者咨询分类，要求本周给出方案，预算仍在审批中。",云杉医疗,医疗服务,,high,true,urgent_requirement,budget_cny,"缺预算但命中本周关键词"
 B03,missing_budget,"拓野户外是一家户外用品公司，正在为售后团队寻找回复辅助工具，预算暂时没有，想先了解一般怎么收费。",拓野户外,户外用品,,normal,true,,budget_cny,"预算尚未提供"
 B04,missing_budget,"青禾花艺是一家花卉零售门店，计划整理节日订单，采购预算还在申请，请先发产品介绍。",青禾花艺,花卉零售,,normal,true,,budget_cny,"预算仍在审批"
