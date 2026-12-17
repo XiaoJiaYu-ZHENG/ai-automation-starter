@@ -15,6 +15,7 @@ from .csv_processor import (  # noqa: E402
     process_csv,
 )
 from .deepseek_client import (  # noqa: E402
+    AssessmentRun,
     DeepSeekConfig,
     DeepSeekConfigurationError,
     DeepSeekError,
@@ -24,6 +25,7 @@ from .lead_router import Lead, RoutingResult, route_lead  # noqa: E402
 
 __all__ = [
     "AIResponseError",
+    "AssessmentRun",
     "CsvRowError",
     "CsvSchemaError",
     "DeepSeekConfig",

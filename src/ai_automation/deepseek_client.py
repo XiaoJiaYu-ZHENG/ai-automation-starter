@@ -86,6 +86,14 @@ class DeepSeekConfig:
         return f"{self.base_url}/chat/completions"
 
 
+@dataclass(frozen=True)
+class AssessmentRun:
+    """Validated assessment plus token usage reported by the model provider."""
+
+    assessment: LeadAssessment
+    usage: dict[str, int]
+
+
 class DeepSeekLeadAssessor:
     """Extract lead fields with DeepSeek, then apply local guardrails."""
 
@@ -98,6 +106,13 @@ class DeepSeekLeadAssessor:
         self._opener = opener or urllib.request.urlopen
 
     def assess(self, inquiry: str) -> LeadAssessment:
+        """Return only the validated assessment for normal application use."""
+
+        return self.assess_with_metadata(inquiry).assessment
+
+    def assess_with_metadata(self, inquiry: str) -> AssessmentRun:
+        """Run one assessment and retain token usage for evaluation."""
+
         cleaned_inquiry = inquiry.strip()
         if not cleaned_inquiry:
             raise ValueError("客户咨询内容不能为空")
@@ -121,7 +136,11 @@ class DeepSeekLeadAssessor:
         response = self._post(payload)
         content = _extract_message_content(response)
         model_data = parse_model_json(content)
-        return build_assessment(model_data, cleaned_inquiry)
+        assessment = build_assessment(model_data, cleaned_inquiry)
+        return AssessmentRun(
+            assessment=assessment,
+            usage=_extract_usage(response),
+        )
 
     def _post(self, payload: dict[str, Any]) -> dict[str, Any]:
         if not self.config.configured:
@@ -200,3 +219,16 @@ def _read_error_detail(error: urllib.error.HTTPError) -> str:
         if isinstance(message, str) and message.strip():
             return message.strip()[:300]
     return "未知错误"
+
+
+def _extract_usage(response: dict[str, Any]) -> dict[str, int]:
+    usage = response.get("usage")
+    if not isinstance(usage, dict):
+        return {}
+
+    result: dict[str, int] = {}
+    for key in ("prompt_tokens", "completion_tokens", "total_tokens"):
+        value = usage.get(key)
+        if isinstance(value, int) and not isinstance(value, bool) and value >= 0:
+            result[key] = value
+    return result
