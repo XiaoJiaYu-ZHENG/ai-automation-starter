@@ -15,7 +15,7 @@ from ai_automation.evaluation import (
     summarize_evaluation,
     write_outputs,
 )
-from ai_automation.lead_router import HIGH_VALUE_BUDGET_CNY, URGENT_KEYWORDS
+from ai_automation.lead_router import HIGH_VALUE_BUDGET_CNY, has_urgent_intent
 
 DATASET_PATH = Path(__file__).resolve().parents[1] / "eval" / "leads_v1.csv"
 
@@ -61,7 +61,7 @@ class EvaluationDatasetTests(unittest.TestCase):
                 and case.expected_budget_cny >= HIGH_VALUE_BUDGET_CNY
             ):
                 reasons.append("high_value_budget")
-            if any(keyword in case.inquiry for keyword in URGENT_KEYWORDS):
+            if has_urgent_intent(case.inquiry):
                 reasons.append("urgent_requirement")
 
             with self.subTest(case_id=case.id):
