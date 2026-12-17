@@ -1,0 +1,58 @@
+{
+  "generated_at_utc": "2026-12-17T03:27:52.182256+00:00",
+  "dataset": {
+    "cases": 30,
+    "successful": 30,
+    "categories": {
+      "complex_multi_intent": 3,
+      "high_complete": 6,
+      "missing_budget": 4,
+      "missing_company": 4,
+      "missing_industry": 4,
+      "normal_complete": 6,
+      "vague_urgent": 3
+    }
+  },
+  "metrics": {
+    "success_rate": 1.0,
+    "company_accuracy": 1.0,
+    "industry_accuracy": 0.9333,
+    "budget_accuracy": 1.0,
+    "budget_recall_on_explicit": 1.0,
+    "budget_hallucination_rate": 0.0,
+    "priority_accuracy": 1.0,
+    "reasons_accuracy": 1.0,
+    "human_review_accuracy": 1.0,
+    "missing_info_accuracy": 1.0,
+    "human_review_false_negative_rate": 0.0,
+    "json_validation_failure_rate": 0.0,
+    "latency_ms_p50": 1597.69,
+    "latency_ms_p90": 2323.91,
+    "latency_ms_mean": 1716.928
+  },
+  "token_usage": {
+    "prompt_tokens": 10098,
+    "cases_with_prompt_tokens": 30,
+    "completion_tokens": 4503,
+    "cases_with_completion_tokens": 30,
+    "total_tokens": 14601,
+    "cases_with_total_tokens": 30
+  },
+  "errors": [],
+  "field_mismatches": [
+    {
+      "id": "H05",
+      "category": "high_complete",
+      "field": "industry",
+      "expected": "零售",
+      "predicted": "连锁零售"
+    },
+    {
+      "id": "N04",
+      "category": "normal_complete",
+      "field": "industry",
+      "expected": "餐饮",
+      "predicted": "餐饮连锁"
+    }
+  ]
+}

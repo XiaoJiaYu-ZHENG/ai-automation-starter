@@ -105,6 +105,31 @@ class DeepSeekLeadAssessorTests(unittest.TestCase):
             assessor.assess("测试咨询")
         self.assertFalse(called)
 
+    def test_assess_with_metadata_retains_usage_counts(self) -> None:
+        response = api_response(valid_model_payload())
+        response["usage"] = {
+            "prompt_tokens": 120,
+            "completion_tokens": 80,
+            "total_tokens": 200,
+        }
+
+        assessor = DeepSeekLeadAssessor(
+            DeepSeekConfig(api_key="test-key"),
+            opener=lambda request, timeout: FakeHttpResponse(response),
+        )
+
+        run = assessor.assess_with_metadata("预算 15 万，希望本周拿到方案。")
+
+        self.assertEqual(run.assessment.priority, "high")
+        self.assertEqual(
+            run.usage,
+            {
+                "prompt_tokens": 120,
+                "completion_tokens": 80,
+                "total_tokens": 200,
+            },
+        )
+
     def test_http_error_is_reported_without_exposing_the_key(self) -> None:
         def failing_opener(*args: object, **kwargs: object) -> FakeHttpResponse:
             body = io.BytesIO(
