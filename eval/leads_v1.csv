@@ -25,7 +25,7 @@ C03,missing_company,"我们是一家医疗服务机构，希望尽快上线患�
 C04,missing_company,"我们是一家零售企业，想了解门店巡检工具，预算2万元，目前没有确定品牌名称。",,零售,20000,normal,true,,company,"明确未确定品牌名称"
 V01,vague_urgent,"我们这边比较急，麻烦立即安排人联系，具体公司和需求后面再补。",,,,high,true,urgent_requirement,company;industry;budget_cny,"信息很少但出现立即"
 V02,vague_urgent,"请尽快给个方案，我们预算大概7万元，其他信息暂时不方便透露。",,,70000,high,true,urgent_requirement,company;industry,"只有预算和紧急表达"
-V03,vague_urgent,"我们下周就要开会汇报，想先了解 AI 自动化，预算和公司信息稍后补充。",,,,high,true,urgent_requirement,company;industry;budget_cny,"下周触发紧急但核心字段缺失"
+V03,vague_urgent,"我们下周就要开会汇报，想先了解 AI 自动化，预算和公司信息稍后补充。",,,,normal,true,,company;industry;budget_cny,"下周开会汇报只是背景时间，不构成明确采购或交付期限"
 X01,complex_multi_intent,"晨曦教育是一家教育培训机构，希望把课程咨询和内部工单都做成自动整理，预算10万元，先给一个分阶段方案。",晨曦教育,教育培训,100000,high,false,high_value_budget,,"同时包含课程咨询和内部工单两个需求"
 X02,complex_multi_intent,"远航科技是一家软件服务公司，正在比较客服机器人、知识库助手和工单分类工具三种方案，预算8万元，计划下个月选定供应商。",远航科技,软件服务,80000,normal,false,,,"包含三种产品意向但预算普通"
 X03,complex_multi_intent,"星河智能是一家智能硬件公司，销售和客服团队都想用 AI，但预算只有3万元，负责人希望先看演示，不着急采购。",星河智能,智能硬件,30000,normal,false,,,"两个团队都有需求且明确不着急"
