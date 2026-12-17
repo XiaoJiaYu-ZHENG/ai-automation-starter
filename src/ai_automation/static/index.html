@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="LeadFlow AI：把客户原始咨询转成可解释、可审核的线索判断与跟进建议。"
+    >
+    <title>LeadFlow AI · 线索智能分析</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="LeadFlow AI 首页">
+          <span class="brand-mark" aria-hidden="true">LF</span>
+          <span class="brand-copy">
+            <strong>LeadFlow AI</strong>
+            <span>线索智能分析工作台</span>
+          </span>
+        </a>
+        <div class="system-status" id="apiStatus" role="status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="apiStatusText">正在检查模型配置…</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">AI 产品原型 · 人工把关</p>
+            <h1>把一条客户咨询，<br>变成可执行的销售判断。</h1>
+            <p class="hero-lead">
+              DeepSeek 负责从自然语言中提取信息并起草跟进建议；
+              可解释的业务规则负责优先级与人工审核标记。
+            </p>
+          </div>
+          <div class="hero-principles" aria-label="产品原则">
+            <div class="principle">
+              <span class="principle-number">01</span>
+              <div>
+                <strong>不让模型猜</strong>
+                <span>缺失字段保留为空并提示补全</span>
+              </div>
+            </div>
+            <div class="principle">
+              <span class="principle-number">02</span>
+              <div>
+                <strong>关键决策有护栏</strong>
+                <span>高优先级由代码规则确定</span>
+              </div>
+            </div>
+            <div class="principle">
+              <span class="principle-number">03</span>
+              <div>
+                <strong>建议不直接发送</strong>
+                <span>回复草稿必须由人工确认</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="workspace" aria-label="线索分析工作台">
+          <article class="panel input-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-step">STEP 01</span>
+                <h2>粘贴客户原始咨询</h2>
+              </div>
+              <span class="privacy-note">仅发送到已配置的模型 API</span>
+            </div>
+
+            <form id="analyzeForm" novalidate>
+              <label class="sr-only" for="inquiryInput">客户原始咨询</label>
+              <textarea
+                id="inquiryInput"
+                name="inquiry"
+                maxlength="4000"
+                placeholder="例如：我们是星河智能，正在评估客户线索自动化方案，预算大约 15 万，希望本周看到方案，请尽快联系……"
+                spellcheck="false"
+              ></textarea>
+
+              <div class="example-row">
+                <span>没有素材？试试</span>
+                <button
+                  class="example-chip"
+                  type="button"
+                  data-example="urgent"
+                >高意向线索</button>
+                <button
+                  class="example-chip"
+                  type="button"
+                  data-example="normal"
+                >常规咨询</button>
+                <button
+                  class="example-chip"
+                  type="button"
+                  data-example="incomplete"
+                >信息不全</button>
+              </div>
+
+              <div class="form-footer">
+                <span class="counter">
+                  <span id="charCount">0</span> / 4000
+                </span>
+                <button class="primary-button" id="analyzeButton" type="submit">
+                  <span class="button-label">生成分析与跟进建议</span>
+                  <span class="button-arrow" aria-hidden="true">→</span>
+                </button>
+              </div>
+            </form>
+
+            <div class="flow-note">
+              <span>处理链路</span>
+              <div class="flow-steps" aria-label="处理流程">
+                <span>模型抽取</span>
+                <i aria-hidden="true"></i>
+                <span>规则校验</span>
+                <i aria-hidden="true"></i>
+                <span>人工确认</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel result-panel" aria-live="polite">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-step">STEP 02</span>
+                <h2>查看判断依据</h2>
+              </div>
+              <span class="privacy-note">结果仅供决策参考</span>
+            </div>
+
+            <div class="state empty-state" id="emptyState">
+              <div class="empty-orbit" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <h3>等待一条客户咨询</h3>
+              <p>
+                分析后会在这里展示：提取字段、优先级原因、缺失信息、
+                下一步动作与回复草稿。
+              </p>
+            </div>
+
+            <div class="state loading-state" id="loadingState" hidden>
+              <div class="scan-card">
+                <div class="scan-line" aria-hidden="true"></div>
+                <span>正在理解客户需求</span>
+                <span>正在核对预算与紧急程度</span>
+                <span>正在组织建议回复</span>
+              </div>
+              <p>模型通常需要几秒钟，请稍候…</p>
+            </div>
+
+            <div class="state error-state" id="errorState" hidden>
+              <span class="error-mark" aria-hidden="true">!</span>
+              <h3>这次分析没有完成</h3>
+              <p id="errorMessage"></p>
+              <p class="error-hint">
+                检查项目根目录的 <code>.env</code> 和 PowerShell 终端日志后再试。
+              </p>
+            </div>
+
+            <div class="state result-content" id="resultContent" hidden></div>
+          </article>
+        </section>
+
+        <section class="method-strip" aria-label="设计说明">
+          <div class="method-copy">
+            <span class="panel-step">WHY THIS DESIGN</span>
+            <h2>大模型擅长理解文本，规则引擎擅长保持一致。</h2>
+          </div>
+          <div class="method-grid">
+            <div>
+              <strong>模型层</strong>
+              <p>抽取公司、行业、预算和需求，生成摘要、行动建议与回复草稿。</p>
+            </div>
+            <div>
+              <strong>规则层</strong>
+              <p>复用预算门槛与紧急关键词，决定优先级和人工审核标记。</p>
+            </div>
+            <div>
+              <strong>校验层</strong>
+              <p>检查 JSON 字段、数据类型和取值边界，格式异常时不展示错误结果。</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>LeadFlow AI · 个人 AI 产品作品</span>
+        <span>模型输出存在不确定性，重要客户决策请人工复核。</span>
+      </footer>
+    </div>
+  </body>
+</html>
